@@ -1,6 +1,23 @@
 'use strict';
 'require baseclass';
 
+var ENGLISH = {
+	'自动': 'Auto', '手机': 'Phone', '笔记本': 'Laptop', '台式机': 'Desktop', '平板': 'Tablet', '电视': 'TV', '路由/AP': 'Router/AP', '音箱': 'Speaker', '游戏机': 'Game console', '摄像头': 'Camera', '打印机': 'Printer', '空调家电': 'Appliances', '容器/VM': 'Container/VM', '智能家居': 'Smart home',
+	'全部设备': 'All devices', '设备': 'Device', '设备名称': 'Device name', '设备图标': 'Device icon', '在线': 'Online', '离线': 'Offline', '已连接': 'Connected', '未连接': 'Disconnected', '未插入设备': 'No device attached', '搜索设备名、IP 或端口…': 'Search device name, IP, or port…', '查看该设备连接': 'View device connections', '刷新': 'Refresh', '网络接口': 'Network interfaces', '防火墙': 'Firewall', '系统日志': 'System log', '软件包': 'Software', '重启路由器': 'Reboot router', '路由器状态': 'Router status', '暂无已发现设备': 'No devices found', '正在读取路由器数据…': 'Loading router data…', '使用国内加速镜像（ghfast.top，失败自动切换直连）': 'Use the accelerated mirror (ghfast.top; falls back to direct connection)',
+	'自动识别（默认）': 'Detect automatically (default)', '自动识别（推荐：支持单/多 WAN 与旁路由）': 'Detect automatically (recommended; supports single/multiple WAN and bypass routers)', '留空自动读取系统固件名（如 OpenWrt / ImmortalWrt）': 'Leave blank to use the firmware name (for example, OpenWrt / ImmortalWrt)', '已暂停自动刷新': 'Auto refresh paused', '每 3 秒自动刷新': 'Refreshes every 3 seconds', '近 7 天按日统计已开启，随流量自动累积': 'Daily totals for the last 7 days are accumulating automatically', '今日按小时统计已启动，随家庭流量自动累积': 'Hourly totals for today are accumulating automatically', '近 7 天统计已启动，随家庭流量自动累积': 'Totals for the last 7 days are accumulating automatically', '近期曾在线': 'Seen recently', '刚刚离线': 'Just went offline', '未提供温度': 'Temperature unavailable', '未知协议': 'Unknown protocol', 'PPPoE 拨号': 'PPPoE', 'DHCP 动态': 'DHCP', '静态 IP': 'Static IP', '基础模式 · 20 MHz': 'Legacy mode · 20 MHz', '未检测到 nlbwmon 或内核 conntrack 流量计数，单设备流量暂不可用。': 'Neither nlbwmon nor kernel conntrack accounting is available; per-device traffic is unavailable.',
+	'输入自定义名称（留空恢复默认）': 'Enter a custom name (leave blank to restore the default)', '有线': 'Wired', '自动识别单/多 WAN，旁路由自动回退到 LAN，也可手动指定接口。': 'Detect single or multiple WANs automatically. Bypass routers fall back to LAN; you can also select an interface.', '检测结果已过期，请重新检测': 'Result expired; run the test again', '拥有公网 IPv4': 'Public IPv4 address', '上游可能还有一层 NAT': 'There may be another NAT layer upstream', '公网 IPv4 结果无法确认': 'Could not confirm public IPv4 status', 'LAN 未连接': 'LAN disconnected', 'LAN 已连接': 'LAN connected', '网络正常': 'Network is healthy', 'WAN 未连接': 'WAN disconnected', '旁路由 · 已联网': 'Bypass router · Connected', 'LAN 接入': 'LAN uplink', '上游 NAT': 'Upstream NAT', 'NAT 类型': 'NAT type'
+};
+
+function isEnglish() {
+	var lang = ((typeof document !== 'undefined' && document.documentElement.lang) || (typeof L !== 'undefined' && L.env && L.env.lang) || (typeof navigator !== 'undefined' && navigator.language) || '').toLowerCase().replace('_', '-');
+	return lang.indexOf('en') === 0;
+}
+
+function translate(value) {
+	var s = String(value);
+	return isEnglish() ? (ENGLISH[s] || s) : s;
+}
+
 function public4(ip) {
 	if (typeof ip !== 'string' || !/^\d+\.\d+\.\d+\.\d+$/.test(ip))
 		return false;
@@ -242,6 +259,7 @@ function pickActiveWan(wans, selectedName, fallbackWan) {
 
 return baseclass.extend({
 	public4: public4,
+	translate: translate,
 	ipStatus: ipStatus,
 	uplink: uplink,
 	delta: delta,

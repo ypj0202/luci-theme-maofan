@@ -40,7 +40,7 @@ function el(tag, cls, text) {
 	if (cls)
 		n.className = cls;
 	if (text != null)
-		n.textContent = String(text);
+		n.textContent = core.translate(text);
 	return n;
 }
 
@@ -53,7 +53,7 @@ function add(parent, children) {
 }
 
 function setText(node, value) {
-	var text = value == null ? '—' : String(value);
+	var text = value == null ? '—' : core.translate(value);
 	if (node.textContent !== text)
 		node.textContent = text;
 }
@@ -139,7 +139,22 @@ function formatLastSeen(ts, nowSec) {
 }
 
 function guessDeviceIcon(name) {
-	var s = String(name || '').toLowerCase();
+	var raw = String(name || '').toLowerCase();
+	var s = raw.replace(/[._-]+/g, ' ');
+	if (/电视|电视盒|机顶盒/.test(raw)) return 'tv';
+	if (/游戏机|游戏主机/.test(raw)) return 'game';
+	if (/摄像头|监控|相机/.test(raw)) return 'camera';
+	if (/打印机/.test(raw)) return 'printer';
+	if (/空调|冰箱|洗衣机/.test(raw)) return 'ac';
+	if (/平板|ipad|tablet/.test(s)) return 'tablet';
+	if (/手机|iphone|android|手机/.test(raw)) return 'phone';
+	if (/nas|群晖|威联通|铁威马/.test(raw)) return 'nas';
+	if (/音箱|智能音箱/.test(raw)) return 'speaker';
+	if (/路由器|路由|旁路由|openwrt|immortalwrt/.test(raw)) return 'router';
+	if (/智能家居|智能插座|传感器/.test(raw)) return 'iot';
+	if (/容器|虚拟机|docker|proxmox|pve|qemu|esxi|lxc|k8s|ubuntu|debian|centos|alpine|vm\b/.test(s)) return 'docker';
+	if (/台式机|desktop|imac|workstation|windows pc|\bpc\b/.test(s)) return 'desktop';
+	if (/macbook|laptop|thinkpad|surface|notebook|笔记本/.test(raw)) return 'laptop';
 	if (/tv|appletv|mitv|sony|lg|bravia|roku|firetv|chromecast/.test(s))
 		return 'tv';
 	if (/ps5|ps4|playstation|xbox|switch|nintendo|steamdeck/.test(s))
@@ -152,7 +167,7 @@ function guessDeviceIcon(name) {
 		return 'ac';
 	if (/docker|proxmox|pve|qemu|esxi|lxc|k8s|ubuntu|debian|centos|alpine|vm-/.test(s))
 		return 'docker';
-	if (/ipad|tablet|pad/.test(s))
+	if (/ipad|tablet|\bpad\b/.test(s))
 		return 'tablet';
 	if (/iphone|xiaomi|redmi|huawei|honor|oppo|vivo|oneplus|pixel|galaxy|phone|android/.test(s))
 		return 'phone';
@@ -166,7 +181,7 @@ function guessDeviceIcon(name) {
 		return 'iot';
 	if (/desktop|imac|workstation|win-|pc\b/.test(s))
 		return 'desktop';
-	if (/mac|macbook|laptop|thinkpad|surface|book/.test(s))
+	if (/macbook|\bmac\b|laptop|thinkpad|surface|notebook|book/.test(s))
 		return 'laptop';
 	return 'devices';
 }

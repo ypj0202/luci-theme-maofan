@@ -45,7 +45,7 @@ function el(tag, cls, text) {
 	if (cls)
 		n.className = cls;
 	if (text != null)
-		n.textContent = String(text);
+		n.textContent = core.translate(text);
 	return n;
 }
 
@@ -58,7 +58,7 @@ function add(parent, children) {
 }
 
 function setText(node, value) {
-	var text = value == null ? '—' : String(value);
+	var text = value == null ? '—' : core.translate(value);
 	if (node.textContent !== text)
 		node.textContent = text;
 }
