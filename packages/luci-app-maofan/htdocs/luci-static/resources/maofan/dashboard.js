@@ -619,7 +619,7 @@ function createTrafficChart(container) {
 		var valid = samples.filter(function(s) { return s.rx != null; });
 		if (!valid.length) {
 			var emptyText = svgNode('text', { x: 360, y: 108, 'font-size': 13, 'text-anchor': 'middle', fill: 'var(--mf-muted)' });
-			emptyText.textContent = '正在采集真实流量…';
+		emptyText.textContent = core.translate('正在采集真实流量…');
 			axisLayer.appendChild(emptyText);
 			hideHover();
 			return;
@@ -1231,7 +1231,7 @@ function mount(root, api) {
 		var wanSelect = el('select', 'mf-set-input');
 		var wanCustomInput = el('input', 'mf-set-input mf-set-sub-input');
 		wanCustomInput.type = 'text';
-		wanCustomInput.placeholder = '例如：wan1,wan2 或 eth0 对应接口名';
+			wanCustomInput.placeholder = core.translate('例如：wan1,wan2 或 eth0 对应接口名');
 		wanCustomInput.style.display = 'none';
 		var wanHint = el('p', 'mf-set-hint', '自动识别单/多 WAN，旁路由自动回退到 LAN，也可手动指定接口。');
 
@@ -1264,7 +1264,7 @@ function mount(root, api) {
 		var brandInput = el('input', 'mf-set-input');
 		brandInput.type = 'text';
 		brandInput.maxLength = 48;
-		brandInput.placeholder = '留空自动读取系统固件名（如 OpenWrt / ImmortalWrt）';
+		brandInput.placeholder = core.translate('留空自动读取系统固件名（如 OpenWrt / ImmortalWrt）');
 
 		var wpSelect = el('select', 'mf-set-input');
 		[
@@ -1316,7 +1316,7 @@ function mount(root, api) {
 		ghLink.href = 'https://github.com/huladabang/luci-theme-maofan';
 		ghLink.target = '_blank';
 		ghLink.rel = 'noreferrer';
-		ghLink.title = '查看 MaoFan 主题 GitHub 项目主页';
+		ghLink.title = core.translate('查看 MaoFan 主题 GitHub 项目主页');
 		ghLink.setAttribute('aria-label', 'GitHub 项目主页');
 		ghLink.appendChild(ghSvg);
 
@@ -1333,7 +1333,7 @@ function mount(root, api) {
 		sponsorLink.href = 'https://mao.fan/fadian';
 		sponsorLink.target = '_blank';
 		sponsorLink.rel = 'noreferrer';
-		sponsorLink.title = '为爱发电 · 请作者喝杯咖啡';
+		sponsorLink.title = core.translate('为爱发电 · 请作者喝杯咖啡');
 		sponsorLink.setAttribute('aria-label', '赞赏支持');
 		sponsorLink.appendChild(heartSvg);
 
@@ -1640,7 +1640,7 @@ function mount(root, api) {
 		var updatePill = el('button', 'mf-update-pill', '');
 		updatePill.type = 'button';
 		updatePill.style.display = 'none';
-		updatePill.title = '查看新版本更新说明';
+		updatePill.title = core.translate('查看新版本更新说明');
 		updatePill.onclick = function() {
 			if (latestUpdateInfo && updateModal)
 				updateModal.open(latestUpdateInfo);
@@ -1695,7 +1695,7 @@ function mount(root, api) {
 		var connCard = el('section', 'mf-card mf-kpi mf-kpi-clickable');
 		connCard.setAttribute('role', 'button');
 		connCard.setAttribute('tabindex', '0');
-		connCard.title = '点击查看实时连接明细';
+		connCard.title = core.translate('点击查看实时连接明细');
 		var connHead = add(el('div', 'mf-kpi-head'), [
 			icon('link', 'mf-kpi-ico'),
 			el('span', 'mf-kpi-title', '连接数'),
@@ -1726,7 +1726,7 @@ function mount(root, api) {
 		// NAT KPI card with capsule badge + compact refresh button
 		var natCard = el('section', 'mf-card mf-kpi');
 		var natBtn = button('刷新', triggerNat, 'mf-btn mf-btn-xs', 'refresh');
-		natBtn.title = '重新检测 NAT 类型';
+		natBtn.title = core.translate('重新检测 NAT 类型');
 		var natTitleEl = el('span', 'mf-kpi-title', 'NAT 类型');
 		var natHead = add(el('div', 'mf-kpi-head'), [
 			icon('nat', 'mf-kpi-ico'),
@@ -1740,7 +1740,7 @@ function mount(root, api) {
 		natExtLink.href = 'https://mao.fan/mynat';
 		natExtLink.target = '_blank';
 		natExtLink.rel = 'noreferrer';
-		natExtLink.title = '前往 mao.fan/mynat 在线检测 NAT 类型';
+		natExtLink.title = core.translate('前往 mao.fan/mynat 在线检测 NAT 类型');
 		var natFoot = add(el('div', 'mf-nat-foot'), [natNote, natExtLink]);
 		add(natCard, [natHead, natValWrap, natFoot]);
 
@@ -1925,7 +1925,7 @@ function mount(root, api) {
 		try { offloadDismissed = sessionStorage.getItem('maofan-offload-notice-dismissed') === '1'; } catch (e) {}
 		var offloadCloseBtn = el('button', 'mf-notice-close', '×');
 		offloadCloseBtn.type = 'button';
-		offloadCloseBtn.title = '本次会话不再提示';
+		offloadCloseBtn.title = core.translate('本次会话不再提示');
 		offloadCloseBtn.setAttribute('aria-label', '关闭提示');
 		var offloadNoticeText = el('span', '', '');
 		var offloadNoticeEl = add(el('div', 'mf-notice info mf-notice-dismissible'), [
@@ -2683,11 +2683,11 @@ function mount(root, api) {
 			var latCls = lat <= 15 ? 'ok' : (lat <= 50 ? 'warn' : 'danger');
 			ui.gwLatPill.className = 'mf-badge-sm mf-gw-lat-pill ' + latCls;
 			setText(ui.gwLatPill, latText);
-			ui.gwLatPill.title = '路由器到默认网关 ' + activeWan.gateway + ' 的 ICMP 往返延迟';
+			ui.gwLatPill.title = core.translate('路由器到默认网关 ') + activeWan.gateway + core.translate(' 的 ICMP 往返延迟');
 		} else {
 			ui.gwLatPill.className = 'mf-badge-sm muted mf-gw-lat-pill';
 			setText(ui.gwLatPill, wanUp ? '检测中' : '—');
-			ui.gwLatPill.title = '等待首次网关延迟探测';
+			ui.gwLatPill.title = core.translate('等待首次网关延迟探测');
 		}
 		var dnsList = ((activeWan && activeWan.dns) || []).slice(0, 2);
 		var dnsKey = dnsList.join(',');
@@ -2710,7 +2710,7 @@ function mount(root, api) {
 			if (v6Primary) {
 				var addrBtn = el('button', 'mf-ipv6-addr', v6Primary);
 				addrBtn.type = 'button';
-				addrBtn.title = '点击复制 IPv6 地址';
+				addrBtn.title = core.translate('点击复制 IPv6 地址');
 				addrBtn.onclick = function() {
 					copyText(v6Primary).then(function(ok) {
 						if (!ok) return;
@@ -2727,7 +2727,7 @@ function mount(root, api) {
 				if (v6Prefix && v6Prefix !== v6Primary) {
 					var prefBtn = el('button', 'mf-ipv6-prefix', 'PD ' + v6Prefix);
 					prefBtn.type = 'button';
-					prefBtn.title = '点击复制 IPv6 PD 前缀';
+					prefBtn.title = core.translate('点击复制 IPv6 PD 前缀');
 					prefBtn.onclick = function() {
 						copyText(v6Prefix).then(function(ok) {
 							if (!ok) return;
@@ -2862,7 +2862,7 @@ function mount(root, api) {
 		ui.memBarFill.className = 'mf-bar-fill ' + (memPct >= 85 ? 'mf-bar-danger' : (memPct >= 70 ? 'mf-bar-warn' : 'mf-bar-down'));
 		setText(ui.memDetailEl, formatUsedTotal(memUsedBytes, memory.total));
 		if (memUsedBytes != null && memory.total)
-			ui.memDetailEl.title = '已用 ' + core.bytes(memUsedBytes) + ' · 可用 ' + core.bytes(memAvail) + ' · 总计 ' + core.bytes(memory.total);
+			ui.memDetailEl.title = core.translate('已用 ') + core.bytes(memUsedBytes) + core.translate(' · 可用 ') + core.bytes(memAvail) + core.translate(' · 总计 ') + core.bytes(memory.total);
 
 		var storage = s.storage;
 		var availBytes = storage ? storage.bavail * storage.frsize : null;
@@ -2881,7 +2881,7 @@ function mount(root, api) {
 		setText(ui.storageValEl, storageText);
 		ui.storageValEl.className = 'mf-note mf-hw-right' + (storageLow ? ' is-warn' : '');
 		if (usedStorageBytes != null && totalBytes)
-			ui.storageValEl.title = '已用 ' + core.bytes(usedStorageBytes) + ' · 剩余 ' + core.bytes(availBytes) + ' · 总计 ' + core.bytes(totalBytes);
+			ui.storageValEl.title = core.translate('已用 ') + core.bytes(usedStorageBytes) + core.translate(' · 剩余 ') + core.bytes(availBytes) + core.translate(' · 总计 ') + core.bytes(totalBytes);
 
 		// Temperature display: 'grid' (default classic 2-col) or 'stack' (B-mode aligned with CPU/Mem/Storage)
 		var tempLayout = (s.settings && s.settings.temp_layout === 'stack') ? 'stack' : 'grid';

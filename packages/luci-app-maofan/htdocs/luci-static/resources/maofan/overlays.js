@@ -202,7 +202,7 @@ function createMiniAreaChart(history) {
 	var pts = (history || []).filter(function(p) { return Array.isArray(p) && p.length >= 2; });
 	if (pts.length < 2) {
 		var empty = svgNode('text', { x: W / 2, y: 52, 'font-size': 11, 'text-anchor': 'middle', fill: 'var(--mf-muted)' });
-		empty.textContent = '趋势数据积累中…';
+		empty.textContent = core.translate('趋势数据积累中…');
 		svg.appendChild(empty);
 		return svg;
 	}
@@ -377,7 +377,7 @@ function createDailyBarChart(dates, series) {
 
 	if (!hasAny) {
 		var note = svgNode('text', { x: W / 2, y: 48, 'font-size': 11, 'text-anchor': 'middle', fill: 'var(--mf-muted)' });
-		note.textContent = '近 7 天按日统计已开启，随流量自动累积';
+		note.textContent = core.translate('近 7 天按日统计已开启，随流量自动累积');
 		svg.appendChild(note);
 	}
 
@@ -481,7 +481,7 @@ function createConnectionsModal(hostRoot, api, helpers) {
 
 	var searchInput = el('input', 'mf-cm-search-input');
 	searchInput.type = 'search';
-	searchInput.placeholder = '搜索设备名、IP 或端口…';
+	searchInput.placeholder = core.translate('搜索设备名、IP 或端口…');
 	searchInput.oninput = function() {
 		state.q = searchInput.value.trim();
 		clearTimeout(searchTimer);
@@ -768,7 +768,7 @@ function createDeviceDrawer(hostRoot, api, helpers, callbacks) {
 	var nameEl = el('div', 'mf-dr-name', '—');
 	var editBtn = el('button', 'mf-icon-btn mf-dr-edit-btn');
 	editBtn.type = 'button';
-	editBtn.title = '编辑名称、接入方式与图标';
+	editBtn.title = core.translate('编辑名称、接入方式与图标');
 	editBtn.setAttribute('aria-label', '编辑名称、接入方式与图标');
 	editBtn.appendChild(helpers.icon('edit', 'mf-ico'));
 	var statusBadge = el('span', 'mf-badge-sm ok', '活跃在线');
@@ -817,7 +817,7 @@ function createDeviceDrawer(hostRoot, api, helpers, callbacks) {
 	var editNameInput = el('input', 'mf-dr-input');
 	editNameInput.type = 'text';
 	editNameInput.maxLength = 48;
-	editNameInput.placeholder = '输入自定义名称（留空恢复默认）';
+	editNameInput.placeholder = core.translate('输入自定义名称（留空恢复默认）');
 
 	var iconGrid = el('div', 'mf-icon-picker');
 	var iconPickerBtns = {};
@@ -967,12 +967,12 @@ function createDeviceDrawer(hostRoot, api, helpers, callbacks) {
 	var staticIpInput = el('input', 'mf-dr-input');
 	staticIpInput.type = 'text';
 	staticIpInput.inputMode = 'decimal';
-	staticIpInput.placeholder = '例如 192.168.1.100';
+	staticIpInput.placeholder = core.translate('例如 192.168.1.100');
 
 	var staticNameInput = el('input', 'mf-dr-input');
 	staticNameInput.type = 'text';
 	staticNameInput.maxLength = 48;
-	staticNameInput.placeholder = '可选，留空不修改';
+	staticNameInput.placeholder = core.translate('可选，留空不修改');
 
 	var staticGwSelect = el('select', 'mf-dr-select');
 	var staticGwRow = add(el('div', 'mf-dr-field'), [
@@ -1001,7 +1001,7 @@ function createDeviceDrawer(hostRoot, api, helpers, callbacks) {
 
 	var staticDnsInput = el('input', 'mf-dr-input');
 	staticDnsInput.type = 'text';
-	staticDnsInput.placeholder = '多个地址用空格或逗号分隔，如 223.5.5.5, 119.29.29.29';
+	staticDnsInput.placeholder = core.translate('多个地址用空格或逗号分隔，如 223.5.5.5, 119.29.29.29');
 	var staticDnsCustomRow = add(el('div', 'mf-dr-field'), [
 		el('label', 'mf-dr-edit-label', 'DNS 服务器地址'),
 		staticDnsInput
@@ -1121,7 +1121,7 @@ function createDeviceDrawer(hostRoot, api, helpers, callbacks) {
 		if (editOpen && currentData) {
 			var c = currentData.client;
 			editNameInput.value = c.custom_name || '';
-			editNameInput.placeholder = '输入名称（留空恢复：' + (c.hostname || c.mac) + '）';
+		editNameInput.placeholder = core.translate('输入名称（留空恢复：') + (c.hostname || c.mac) + '）';
 			editAccessSelect.value = c.custom_access || 'auto';
 			selectedIcon = c.icon || 'auto';
 			updateIconPickerSelection();
@@ -1168,7 +1168,7 @@ function createDeviceDrawer(hostRoot, api, helpers, callbacks) {
 		staticIpInput.value = defaultIp;
 		if (info && info.lan_ip) {
 			var prefix = info.lan_ip.split('.').slice(0, 3).join('.');
-			staticIpInput.placeholder = '例如 ' + prefix + '.100';
+			staticIpInput.placeholder = core.translate('例如 192.168.1.100').replace('192.168.1.100', prefix + '.100');
 		}
 
 		var defaultName = b.name || (c.name && !looksLikeMac(c.name) ? c.name : '') || (c.hostname && !looksLikeMac(c.hostname) ? c.hostname : '');
@@ -1275,8 +1275,8 @@ function createDeviceDrawer(hostRoot, api, helpers, callbacks) {
 		saveStaticBtn.disabled = true;
 		unbindStaticBtn.disabled = true;
 		closeStaticBtn.disabled = true;
-		saveStaticBtn.textContent = isDelete ? '保存并生效' : '应用中…';
-		unbindStaticBtn.textContent = isDelete ? '解绑中…' : '取消静态绑定';
+		saveStaticBtn.textContent = core.translate(isDelete ? '保存并生效' : '应用中…');
+		unbindStaticBtn.textContent = core.translate(isDelete ? '解绑中…' : '取消静态绑定');
 		showStaticMsg('');
 		try {
 			var res = await api.staticIpSave({
@@ -1303,8 +1303,8 @@ function createDeviceDrawer(hostRoot, api, helpers, callbacks) {
 			saveStaticBtn.disabled = false;
 			unbindStaticBtn.disabled = false;
 			closeStaticBtn.disabled = false;
-			saveStaticBtn.textContent = '保存并生效';
-			unbindStaticBtn.textContent = '取消静态绑定';
+		saveStaticBtn.textContent = core.translate('保存并生效');
+		unbindStaticBtn.textContent = core.translate('取消静态绑定');
 		}
 	}
 
@@ -1322,7 +1322,7 @@ function createDeviceDrawer(hostRoot, api, helpers, callbacks) {
 			return;
 		saving = true;
 		saveEditBtn.disabled = true;
-		saveEditBtn.textContent = '保存中…';
+		saveEditBtn.textContent = core.translate('保存中…');
 		editErrorEl.style.display = 'none';
 		try {
 			var res = await api.deviceSave(
@@ -1342,7 +1342,7 @@ function createDeviceDrawer(hostRoot, api, helpers, callbacks) {
 		} finally {
 			saving = false;
 			saveEditBtn.disabled = false;
-			saveEditBtn.textContent = '保存';
+			saveEditBtn.textContent = core.translate('保存');
 		}
 	}
 
@@ -1522,7 +1522,7 @@ function createDeviceDrawer(hostRoot, api, helpers, callbacks) {
 		if (c.ipv6) {
 			ipv6Row.style.display = '';
 			setText(ipv6Val, c.ipv6);
-			ipv6Row.title = '点击复制 IPv6 地址';
+			ipv6Row.title = core.translate('点击复制 IPv6 地址');
 		} else {
 			ipv6Row.style.display = 'none';
 		}

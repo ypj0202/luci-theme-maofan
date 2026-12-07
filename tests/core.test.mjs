@@ -2,6 +2,12 @@ import assert from 'node:assert/strict';
 // Run with `node --test tests/core.test.mjs` after running `python3 scripts/check-js.py`.
 import core from './core-runtime.mjs';
 
+globalThis.document = { documentElement: { lang: 'en' }, body: { className: 'lang_en' } };
+assert.equal(core.translate('实时连接监控'), 'Live connections');
+assert.equal(core.translate('保存并应用'), 'Save and apply');
+assert.equal(core.translate('2 分钟前 · 12:34'), '2 min ago · 12:34');
+delete globalThis.document;
+
 for (const ip of ['8.8.8.8', '1.1.1.1', '223.5.5.5'])
 	assert.equal(core.public4(ip), true, ip);
 
