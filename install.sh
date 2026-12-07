@@ -232,8 +232,8 @@ case "$VERSION" in
 		;;
 	*)
 		# Release tags may carry a fourth numeric component for repackaging
-		# (for example v1.2.0.1), while the IPKs retain their package version
-		# (1.2.0-r1). Keep the full release tag but drop that build component
+		# (for example v1.2.1.1), while the IPKs retain their package version
+		# (1.2.1-r1). Keep the full release tag but drop that build component
 		# when constructing the asset filenames.
 		PKG_BASE="$(printf '%s' "$VERSION" | sed 's/^\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)\.[0-9][0-9]*$/\1/')"
 		PKG_VER="${PKG_BASE}-${DEFAULT_REL}"

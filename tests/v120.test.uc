@@ -72,4 +72,4 @@ assert_eq(stas[0].tx.he, true, 'cli assoc wifi 6 he');
 
 assert_eq(length(parse_cli_assoclist('No station connected\n')), 0, 'cli assoc empty');
 
-print(sprintf('Passed %d v1.2.0 iputil & wifi tests\n', passed));
+print(sprintf('Passed %d v1.2.1 iputil & wifi tests\n', passed));

@@ -3526,7 +3526,7 @@ html[data-darkmode="true"] .mf-dot.is-down {
 }
 
 /* ============================================================================
- * v1.1.0 Settings Modal & v1.2.0 Update Modal sizing
+ * v1.1.0 Settings Modal & v1.2.1 Update Modal sizing
  * ============================================================================ */
 .mf-update-modal {
 	max-width: 520px;
@@ -3620,7 +3620,7 @@ html[data-darkmode="true"] .mf-dot.is-down {
 	color: var(--mf-danger-fg);
 }
 
-/* v1.2.0 Settings Footer Meta (#12) & Online Upgrade Panel */
+/* v1.2.1 Settings Footer Meta (#12) & Online Upgrade Panel */
 .mf-set-foot,
 .mf-upg-foot {
 	display: flex;
