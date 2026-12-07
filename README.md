@@ -136,7 +136,7 @@ python3 tests/check_packages.py
 
 ```uci
 config main 'main'
-	option brand_title ''                                       # 留空自动读取固件名，可自定义如 'MaoWrt'
+	option brand_title ''                                       # 留空自动使用设备 hostname，可自定义如 'MaoWrt'
 	option nav_layout 'side'                                    # 导航栏位置：side（左侧边栏） / top（顶部导航栏）
 	option temp_layout 'grid'                                   # 温度显示方式：grid（双列并排） / stack（纵向对齐）
 	option stun_host 'stun6.gou.fan'                            # STUN 检测服务器

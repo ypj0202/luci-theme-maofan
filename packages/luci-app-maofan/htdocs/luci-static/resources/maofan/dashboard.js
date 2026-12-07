@@ -482,7 +482,7 @@ function createTrafficChart(container) {
 		state.barSig = sig;
 		hideHover();
 
-		svg.setAttribute('aria-label', mode === 'today' ? '今日全家庭每小时上下行流量' : '最近 7 天全家庭每日上下行流量');
+		svg.setAttribute('aria-label', core.translate(mode === 'today' ? '今日全家庭每小时上下行流量' : '最近 7 天全家庭每日上下行流量'));
 		gridLayer.replaceChildren();
 		areaLayer.replaceChildren();
 		lineLayer.replaceChildren();
@@ -593,7 +593,7 @@ function createTrafficChart(container) {
 
 		if (peak <= 0) {
 			var emptyNote = svgNode('text', { x: 380, y: 102, 'font-size': 12, 'text-anchor': 'middle', fill: 'var(--mf-muted)' });
-			emptyNote.textContent = mode === 'today' ? '今日按小时统计已启动，随家庭流量自动累积' : '近 7 天统计已启动，随家庭流量自动累积';
+			emptyNote.textContent = core.translate(mode === 'today' ? '今日按小时统计已启动，随家庭流量自动累积' : '近 7 天统计已启动，随家庭流量自动累积');
 			axisLayer.appendChild(emptyNote);
 		}
 
@@ -609,7 +609,7 @@ function createTrafficChart(container) {
 		svg.onmouseleave = null;
 		state.samples = samples;
 		state.seconds = seconds;
-		svg.setAttribute('aria-label', '最近 ' + (seconds / 60) + ' 分钟上下行流量曲线');
+		svg.setAttribute('aria-label', 'Last ' + (seconds / 60) + ' minute download and upload rates');
 
 		gridLayer.replaceChildren();
 		areaLayer.replaceChildren();
@@ -928,12 +928,12 @@ function mount(root, api) {
 		var modal = el('div', 'mf-modal mf-update-modal');
 		modal.setAttribute('role', 'dialog');
 		modal.setAttribute('aria-modal', 'true');
-		modal.setAttribute('aria-label', '发现新版本');
+		modal.setAttribute('aria-label', core.translate('发现新版本'));
 
 		var titleEl = el('h3', '', '发现新版本');
 		var closeBtn = el('button', 'mf-icon-btn');
 		closeBtn.type = 'button';
-		closeBtn.setAttribute('aria-label', '关闭');
+		closeBtn.setAttribute('aria-label', core.translate('关闭'));
 		closeBtn.appendChild(icon('close', 'mf-ico'));
 		var head = add(el('div', 'mf-modal-head'), [
 			add(el('div', 'mf-modal-title-wrap'), [titleEl]),
@@ -1214,11 +1214,11 @@ function mount(root, api) {
 		var modal = el('div', 'mf-modal mf-update-modal mf-set-modal');
 		modal.setAttribute('role', 'dialog');
 		modal.setAttribute('aria-modal', 'true');
-		modal.setAttribute('aria-label', 'MaoFan 主题与仪表盘设置');
+		modal.setAttribute('aria-label', core.translate('MaoFan 主题与仪表盘设置'));
 
 		var closeBtn = el('button', 'mf-icon-btn');
 		closeBtn.type = 'button';
-		closeBtn.setAttribute('aria-label', '关闭');
+		closeBtn.setAttribute('aria-label', core.translate('关闭'));
 		closeBtn.appendChild(icon('close', 'mf-ico'));
 		var head = add(el('div', 'mf-modal-head'), [
 			add(el('div', 'mf-modal-title-wrap'), [
@@ -1264,7 +1264,7 @@ function mount(root, api) {
 		var brandInput = el('input', 'mf-set-input');
 		brandInput.type = 'text';
 		brandInput.maxLength = 48;
-		brandInput.placeholder = core.translate('留空自动读取系统固件名（如 OpenWrt / ImmortalWrt）');
+		brandInput.placeholder = core.translate('留空自动使用设备名称（路由器 hostname）');
 
 		var wpSelect = el('select', 'mf-set-input');
 		[
@@ -1317,7 +1317,7 @@ function mount(root, api) {
 		ghLink.target = '_blank';
 		ghLink.rel = 'noreferrer';
 		ghLink.title = core.translate('查看 MaoFan 主题 GitHub 项目主页');
-		ghLink.setAttribute('aria-label', 'GitHub 项目主页');
+		ghLink.setAttribute('aria-label', core.translate('GitHub 项目主页'));
 		ghLink.appendChild(ghSvg);
 
 		var heartSvg = svgNode('svg', { viewBox: '0 0 16 16', 'aria-hidden': 'true', class: 'mf-heart-ico' });
@@ -1334,7 +1334,7 @@ function mount(root, api) {
 		sponsorLink.target = '_blank';
 		sponsorLink.rel = 'noreferrer';
 		sponsorLink.title = core.translate('为爱发电 · 请作者喝杯咖啡');
-		sponsorLink.setAttribute('aria-label', '赞赏支持');
+		sponsorLink.setAttribute('aria-label', core.translate('赞赏支持'));
 		sponsorLink.appendChild(heartSvg);
 
 		var checkUpdBtn = el('button', 'mf-set-link-btn', '检查更新');
@@ -1760,8 +1760,8 @@ function mount(root, api) {
 			portsActivePill
 		]);
 		var portsLegend = add(el('span', 'mf-ports-legend'), [
-			add(el('span', 'mf-legend-item'), [el('i', 'mf-dot is-up'), document.createTextNode('已连接')]),
-			add(el('span', 'mf-legend-item'), [el('i', 'mf-dot is-down'), document.createTextNode('未连接')])
+			add(el('span', 'mf-legend-item'), [el('i', 'mf-dot is-up'), document.createTextNode(core.translate('已连接'))]),
+			add(el('span', 'mf-legend-item'), [el('i', 'mf-dot is-down'), document.createTextNode(core.translate('未连接'))])
 		]);
 		var portsCardHead = add(el('div', 'mf-card-head mf-ports-card-head'), [portsHeadLeft, portsLegend]);
 		var ethStripEl = el('div', 'mf-eth-strip');
@@ -1792,8 +1792,8 @@ function mount(root, api) {
 		}
 		var trafficTools = add(el('div', 'mf-traffic-tools'), [
 			add(el('span', 'mf-legend-pair'), [
-				add(el('span', 'mf-legend-chip'), [el('i', 'mf-line-mark down'), document.createTextNode('下载')]),
-				add(el('span', 'mf-legend-chip'), [el('i', 'mf-line-mark up'), document.createTextNode('上传')])
+				add(el('span', 'mf-legend-chip'), [el('i', 'mf-line-mark down'), document.createTextNode(core.translate('下载'))]),
+				add(el('span', 'mf-legend-chip'), [el('i', 'mf-line-mark up'), document.createTextNode(core.translate('上传'))])
 			]),
 			add(el('div', 'mf-seg'), [
 				makeTrafficBtn('15m', '15 分钟'),
@@ -1926,7 +1926,7 @@ function mount(root, api) {
 		var offloadCloseBtn = el('button', 'mf-notice-close', '×');
 		offloadCloseBtn.type = 'button';
 		offloadCloseBtn.title = core.translate('本次会话不再提示');
-		offloadCloseBtn.setAttribute('aria-label', '关闭提示');
+		offloadCloseBtn.setAttribute('aria-label', core.translate('关闭提示'));
 		var offloadNoticeText = el('span', '', '');
 		var offloadNoticeEl = add(el('div', 'mf-notice info mf-notice-dismissible'), [
 			icon('info', 'mf-notice-svg'),
@@ -2343,16 +2343,16 @@ function mount(root, api) {
 		if (p.role === 'wan')
 			iconBox.appendChild(el('span', 'mf-port-wan-badge', 'W'));
 		var label = p.label || p.name;
-		var duplexText = p.duplex === 'full' ? '全双工' : (p.duplex === 'half' ? '半双工' : '');
+		var duplexText = p.duplex === 'full' ? core.translate('全双工') : (p.duplex === 'half' ? core.translate('半双工') : '');
 		var speedText = isUsb
-			? (up ? (p.usb_gen || '已连接') : '未连接')
+			? (up ? (p.usb_gen || core.translate('已连接')) : core.translate('未连接'))
 			: (isWide && up && p.speed > 0
 				? (formatPortSpeed(p.speed, up) + (duplexText ? (' · ' + duplexText) : ''))
 				: formatPortSpeed(p.speed, up));
 		if (isUsb) {
-			item.title = label + ' · ' + (up ? ('已连接 · ' + (p.product || 'USB 设备')) : '未插入设备');
+			item.title = label + ' · ' + (up ? (core.translate('已连接') + ' · ' + (p.product || core.translate('USB 设备'))) : core.translate('未插入设备'));
 		} else {
-			item.title = label + ' (' + p.name + ') · ' + (up ? '已连接' : '未连接') +
+			item.title = label + ' (' + p.name + ') · ' + (up ? core.translate('已连接') : core.translate('未连接')) +
 				(p.speed > 0 ? (' · ' + p.speed + ' Mbps') : '') +
 				(duplexText ? (' · ' + duplexText) : '');
 		}
@@ -2647,7 +2647,7 @@ function mount(root, api) {
 					var active = w.name === selectedWanName;
 					var btn = el('button', 'mf-seg-btn mf-wan-tab-btn' + (active ? ' is-active' : ''));
 					btn.type = 'button';
-					btn.title = w.name + (w.up ? '（在线）' : '（离线）');
+					btn.title = w.name + ' ' + core.translate(w.up ? '（在线）' : '（离线）');
 					add(btn, [
 						el('i', 'mf-wan-tab-dot ' + (w.up ? 'is-up' : 'is-down')),
 						el('span', '', w.label || w.name)

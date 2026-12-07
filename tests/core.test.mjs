@@ -6,6 +6,14 @@ globalThis.document = { documentElement: { lang: 'en' }, body: { className: 'lan
 assert.equal(core.translate('实时连接监控'), 'Live connections');
 assert.equal(core.translate('保存并应用'), 'Save and apply');
 assert.equal(core.translate('2 分钟前 · 12:34'), '2 min ago · 12:34');
+assert.equal(core.translate('WAN 部分在线（1/2 · wan1 离线）'), 'Some WAN links online (1/2 · wan1 offline)');
+assert.equal(core.translate('IP 192.168.1.100 已被静态租约「Printer」占用'), 'IP 192.168.1.100 is already used by static lease “Printer”');
+globalThis.document.documentElement.lang = 'en-US';
+globalThis.document.body.className = 'lang_en_us';
+assert.equal(core.translate('客户端'), 'Clients');
+globalThis.document.documentElement.lang = 'zh-cn';
+globalThis.document.body.className = 'lang_zh_cn';
+assert.equal(core.translate('客户端'), '客户端');
 delete globalThis.document;
 
 for (const ip of ['8.8.8.8', '1.1.1.1', '223.5.5.5'])

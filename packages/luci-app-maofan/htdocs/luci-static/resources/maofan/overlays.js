@@ -287,7 +287,7 @@ function createDailyBarChart(dates, series) {
 		hoverRect.setAttribute('x', (X0 + slotW * i + 3).toFixed(1));
 		hoverRect.style.display = '';
 
-		var dateTitle = i === 6 && dStr ? ('今日 · ' + dStr.slice(5)) : (dStr || shortLabel);
+		var dateTitle = core.translate(i === 6 && dStr ? ('今日 · ' + dStr.slice(5)) : (dStr || shortLabel));
 		tip.replaceChildren(
 			el('div', 'mf-tip-time', dateTitle),
 			add(el('div', 'mf-tip-row'), [el('i', 'mf-tip-dot down'), el('span', '', '下载'), el('strong', '', core.bytes(rx))]),
@@ -351,7 +351,7 @@ function createDailyBarChart(dates, series) {
 			fill: i === 6 ? 'var(--mf-ink)' : 'var(--mf-muted)',
 			'font-weight': i === 6 ? '600' : '400'
 		});
-		lbl.textContent = shortLabel;
+		lbl.textContent = core.translate(shortLabel);
 		group.appendChild(lbl);
 
 		// Full-column hit area so hovering anywhere over a day triggers the tooltip immediately
@@ -401,7 +401,7 @@ function createConnectionsModal(hostRoot, api, helpers) {
 	var modal = el('div', 'mf-modal');
 	modal.setAttribute('role', 'dialog');
 	modal.setAttribute('aria-modal', 'true');
-	modal.setAttribute('aria-label', '实时连接监控');
+	modal.setAttribute('aria-label', core.translate('实时连接监控'));
 
 	// Header
 	var totalPill = el('span', 'mf-pill-muted', '共 — 条');
@@ -412,7 +412,7 @@ function createConnectionsModal(hostRoot, api, helpers) {
 	add(refreshBtn, [helpers.icon('refresh', 'mf-btn-ico'), el('span', '', '刷新')]);
 	var closeBtn = el('button', 'mf-icon-btn');
 	closeBtn.type = 'button';
-	closeBtn.setAttribute('aria-label', '关闭');
+	closeBtn.setAttribute('aria-label', core.translate('关闭'));
 	closeBtn.appendChild(helpers.icon('close', 'mf-ico'));
 
 	var header = add(el('div', 'mf-modal-head'), [
@@ -748,12 +748,12 @@ function createDeviceDrawer(hostRoot, api, helpers, callbacks) {
 	var drawer = el('aside', 'mf-drawer');
 	drawer.setAttribute('role', 'dialog');
 	drawer.setAttribute('aria-modal', 'true');
-	drawer.setAttribute('aria-label', '终端详情');
+	drawer.setAttribute('aria-label', core.translate('终端详情'));
 
 	// Top bar
 	var closeBtn = el('button', 'mf-icon-btn');
 	closeBtn.type = 'button';
-	closeBtn.setAttribute('aria-label', '关闭');
+	closeBtn.setAttribute('aria-label', core.translate('关闭'));
 	closeBtn.appendChild(helpers.icon('close', 'mf-ico'));
 	var topBar = add(el('div', 'mf-drawer-top'), [
 		el('h3', '', '终端详情'),
@@ -769,7 +769,7 @@ function createDeviceDrawer(hostRoot, api, helpers, callbacks) {
 	var editBtn = el('button', 'mf-icon-btn mf-dr-edit-btn');
 	editBtn.type = 'button';
 	editBtn.title = core.translate('编辑名称、接入方式与图标');
-	editBtn.setAttribute('aria-label', '编辑名称、接入方式与图标');
+	editBtn.setAttribute('aria-label', core.translate('编辑名称、接入方式与图标'));
 	editBtn.appendChild(helpers.icon('edit', 'mf-ico'));
 	var statusBadge = el('span', 'mf-badge-sm ok', '活跃在线');
 

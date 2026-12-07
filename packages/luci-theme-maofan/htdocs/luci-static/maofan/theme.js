@@ -2,7 +2,7 @@
 	'use strict';
 
 	// Clear stale LuCI sessionStorage menu cache when theme version changes
-	var THEME_VER = '1.2.0';
+	var THEME_VER = '1.2.0-en1';
 	try {
 		if (localStorage.getItem('maofan-menu-ver') !== THEME_VER) {
 			sessionStorage.removeItem('luci-session-store');
@@ -11,6 +11,8 @@
 	} catch (e) {}
 
 	var root = document.documentElement;
+	var english = /^en(?:[-_]|$)/i.test(root.lang || '');
+	function word(zh, en) { return english ? en : zh; }
 	var modeWrap = document.getElementById('mf-theme-toggle');
 	var collapseBtn = document.getElementById('mf-sidebar-toggle');
 	var settingsTrigger = document.getElementById('mf-settings-trigger');
@@ -48,9 +50,9 @@
 		}
 		var sysIsDark = getSysDark();
 		if (curMode === 'auto') {
-			modeWrap.title = (isDark ? '深色模式' : '浅色模式') + '（跟随系统）';
+			modeWrap.title = word(isDark ? '深色模式' : '浅色模式', isDark ? 'Dark mode' : 'Light mode') + word('（跟随系统）', ' (system)');
 		} else {
-			modeWrap.title = (isDark ? '深色模式' : '浅色模式') + '（手动，点' + (sysIsDark ? '深色' : '浅色') + '恢复跟随系统）';
+			modeWrap.title = word(isDark ? '深色模式' : '浅色模式', isDark ? 'Dark mode' : 'Light mode') + (english ? ' (manual; click ' + (sysIsDark ? 'dark' : 'light') + ' to follow system)' : '（手动，点' + (sysIsDark ? '深色' : '浅色') + '恢复跟随系统）');
 		}
 	}
 
@@ -82,7 +84,7 @@
 			root.removeAttribute('data-sidebar');
 		if (collapseBtn) {
 			collapseBtn.setAttribute('aria-expanded', String(!collapsed));
-			collapseBtn.title = collapsed ? '展开侧边栏' : '折叠侧边栏';
+			collapseBtn.title = word(collapsed ? '展开侧边栏' : '折叠侧边栏', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
 			collapseBtn.setAttribute('aria-label', collapseBtn.title);
 		}
 	}
@@ -176,13 +178,21 @@
 		return svg;
 	}
 
+	function cleanMenuLabel(value) {
+		return String(value || '').replace(/(?:&darr;|[↓↡⇩▼▾⌄])/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+	}
+
 	function identify(a) {
 		var href = a.getAttribute('href') || '';
-		var label = a.textContent.trim();
-		if (label === '退出' || /logout/.test(href))
+		var label = cleanMenuLabel(a.textContent);
+		if (label === '退出' || /^log ?out$/.test(label) || /logout/.test(href))
 			return 'logout';
 		if (/maofan|dashboard/.test(href))
 			return 'home';
+		if (/^(overview|home|dashboard)$/.test(label))
+			return 'home';
+		if (/^(status|system|services|network|nas|vpn|software)$/.test(label))
+			return label === 'software' ? 'store' : label;
 		return ['status', 'system', 'services', 'network', 'nas', 'vpn', 'store'].find(function(k) {
 			return href.indexOf('/' + k) !== -1;
 		}) || ({
@@ -192,12 +202,22 @@
 			网络: 'network',
 			NAS: 'nas',
 			VPN: 'vpn',
-			iStore: 'store'
+			iStore: 'store',
+			Status: 'status',
+			System: 'system',
+			Services: 'services',
+			Network: 'network',
+			Overview: 'home',
+			Home: 'home',
+			Logout: 'logout',
+			'Log out': 'logout',
+			'Software': 'store'
 		}[label]) || 'generic';
 	}
 
 	function identifyLabel(a, label) {
-		return ({
+		var normalized = cleanMenuLabel(label);
+		var mapped = ({
 			总览: 'home',
 			主页: 'home',
 			状态: 'status',
@@ -207,8 +227,18 @@
 			NAS: 'nas',
 			VPN: 'vpn',
 			iStore: 'store',
-			退出: 'logout'
-		}[label]) || identify(a);
+			退出: 'logout',
+			status: 'status',
+			system: 'system',
+			services: 'services',
+			network: 'network',
+			overview: 'home',
+			home: 'home',
+			logout: 'logout',
+			'log out': 'logout',
+			software: 'store'
+		});
+		return mapped[label] || mapped[normalized] || identify(a);
 	}
 
 	function decorate() {
@@ -218,7 +248,7 @@
 			if (!a || a.dataset.mfNav)
 				return;
 			a.dataset.mfNav = '1';
-			var label = a.textContent.replace(/&darr;|↓/g, '').trim();
+			var label = a.textContent.replace(/(?:&darr;|[↓↡⇩▼▾⌄])/g, '').replace(/\s+/g, ' ').trim();
 			a.textContent = '';
 			if (li.parentElement === nav) {
 				a.appendChild(createIcon(icons[identifyLabel(a, label)] || icons.generic));
