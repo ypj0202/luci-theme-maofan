@@ -6,7 +6,7 @@
 set -eu
 
 REPO="ypj0202/luci-theme-maofan"
-DEFAULT_VER="1.2.0.1"
+DEFAULT_VER="1.2.1"
 DEFAULT_REL="r1"
 META_URL="https://raw.githubusercontent.com/ypj0202/luci-theme-maofan/refs/heads/main/latest.json"
 API_URL="https://api.github.com/repos/${REPO}/releases/latest"
