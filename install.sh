@@ -5,8 +5,8 @@
 
 set -eu
 
-REPO="huladabang/luci-theme-maofan"
-DEFAULT_VER="1.2.0"
+REPO="ypj0202/luci-theme-maofan"
+DEFAULT_VER="1.2.0.1"
 DEFAULT_REL="r1"
 META_URL="https://mao.fan/openwrt/theme/latest.json"
 API_URL="https://api.github.com/repos/${REPO}/releases/latest"
